@@ -1,0 +1,15 @@
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OOMMF / Ubermag simulation output
+SW_practical/
+*.omf
+*.ovf
+*.odt
+*.mif
+
+# OS files
+.DS_Store
+Thumbs.db

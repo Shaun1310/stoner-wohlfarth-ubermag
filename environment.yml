@@ -1,0 +1,10 @@
+name: stoner-wohlfarth
+channels:
+  - conda-forge
+dependencies:
+  - python
+  - ubermag
+  - numpy
+  - pandas
+  - matplotlib
+  - jupyterlab
