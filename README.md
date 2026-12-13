@@ -41,21 +41,43 @@ jupyter lab
 
 ## Usage
 
-Run the simulation notebook or script. Each field angle is saved to its own CSV file (`0.csv` to `90.csv`).
+The simulation is in [`stoner_wohlfarth.py`](stoner_wohlfarth.py). To see the plots, paste the script into a Jupyter notebook cell and run it. Each field angle is saved to its own CSV file (`0.csv` to `90.csv`). These output files are not included in this repository.
 
 ## Results
 
-Approximate coercivity values, read from the plot in the report:
+The full report, with the hysteresis loops, is in [`shaun_sw.pdf`](shaun_sw.pdf).
+
+Coercivity read from the plot in the report, compared with an analytical Stoner-Wohlfarth estimate:
 
 | φ (degrees) | 0 | 10 | 20 | 30 | 40 | 50 | 60 | 70 | 80 | 90 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| μ₀Hc (mT) | 3770 | 1230 | 1050 | 950 | 905 | 890 | 790 | 580 | 310 | 0 |
+| Simulation μ₀Hc (mT) | 3770 | 1230 | 1050 | 950 | 905 | 890 | 790 | 580 | 310 | 0 |
+| Analytical μ₀Hc (mT) | 1839 | 1239 | 1055 | 964 | 924 | 905 | 796 | 591 | 314 | 0 |
 
 - Coercivity decreases as the field moves away from the easy axis.
 - The loop changes from rectangular to progressively rounded, with no coercivity at 90°.
-- The 10° to 80° values follow the trend expected from the Stoner-Wohlfarth model.
+- From 10° to 80°, the simulation agrees with the analytical estimate to within about 2 %.
 
-**Note on 0°:** the value at 0° is much higher than the model's trend predicts. A likely cause is that the initial magnetisation and the field are exactly collinear, leaving no torque to start the reversal. A small field misalignment (for example 0.5°) should be used to test this.
+### Analytical estimate
+
+The particle is treated as a smooth prolate spheroid, with demagnetising factors N_a ≈ 0.109 (long axis) and N_b ≈ 0.446 (short axes). The effective anisotropy field combines the crystal and shape terms:
+
+$$\mu_0 H_K = \frac{2K}{M_s} + \mu_0 M_s (N_b - N_a) \approx 1.84\ \text{T}$$
+
+The reduced switching field is
+
+$$h_{sw} = \left(\cos^{2/3}\phi + \sin^{2/3}\phi\right)^{-3/2}$$
+
+and the coercivity is H_c = H_K h_sw for φ ≤ 45°, and H_c = H_K sin φ cos φ for φ > 45°.
+
+### Note on 0°
+
+The simulated value at 0° is about twice the analytical one. A likely cause is that the initial magnetisation and the field are exactly collinear, leaving no torque to start the reversal. This has not been tested yet; a small field misalignment (for example 0.5°) would test it.
+
+### Corrections to the report figures
+
+- The field and coercivity axes are labelled T. The values are in **mT**.
+- The normalised magnetisation (M/Ms) has no unit, so the "(A/m)" on that axis should be ignored.
 
 ## Author
 
